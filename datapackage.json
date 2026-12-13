@@ -1,0 +1,190 @@
+{
+  "name": "us-house-prices-vs-building-costs",
+  "title": "US house prices vs building costs since 1975",
+  "description": "After inflation, US house prices have nearly doubled since 1975, while the cost of building a house rose by about 40%, and that rise came mostly after 2020; the gap is the land underneath. Annual indexes, 1975–2025, of house prices (FHFA), the construction cost of new houses excluding land (Census Bureau), new-house prices including the lot (Census Bureau) and consumer prices (BLS).",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: works of the US federal government (FHFA, Census Bureau, BLS). Credit: FHFA House Price Index; US Census Bureau and HUD, Survey of Construction; BLS CPI-U.",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FHFA House Price Index, all-transactions, United States (quarterly)",
+      "path": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_us_and_census.csv"
+    },
+    {
+      "title": "US Census Bureau, Constant Quality (Laspeyres) Price Index of New Single-Family Houses Under Construction",
+      "path": "https://www.census.gov/construction/nrs/xls/price_uc_cust.xlsx"
+    },
+    {
+      "title": "US Census Bureau, Price Index of New Single-Family Houses Sold Including Lot Value",
+      "path": "https://www.census.gov/construction/nrs/xls/price_sold_cust.xlsx"
+    },
+    {
+      "title": "BLS Consumer Price Index for All Urban Consumers (CPI-U), annual average, via FRED (CPIAUCNS)",
+      "path": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "title": "Census Bureau construction price indexes (documentation)",
+      "path": "https://www.census.gov/construction/cpi/index.html"
+    }
+  ],
+  "status": "structured",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/house-prices-and-building-costs.csv",
+      "name": "house-prices-and-building-costs",
+      "title": "US house prices, construction costs and consumer prices by year, 1975–2025",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "house_prices_real",
+            "type": "number",
+            "unit": "index, 1975 = 100",
+            "description": "FHFA all-transactions house price index (annual average of quarters) divided by CPI-U, rebased to 1975 = 100. House prices after inflation."
+          },
+          {
+            "name": "construction_costs_real",
+            "type": "number",
+            "unit": "index, 1975 = 100",
+            "description": "Census constant-quality index of new single-family houses under construction (excludes land) divided by CPI-U, rebased to 1975 = 100. The cost of building the same house, after inflation."
+          },
+          {
+            "name": "new_house_prices_real",
+            "type": "number",
+            "unit": "index, 1975 = 100",
+            "description": "Census constant-quality price index of new single-family houses sold, including the lot, divided by CPI-U, rebased to 1975 = 100."
+          },
+          {
+            "name": "fhfa_hpi",
+            "type": "number",
+            "unit": "index, 1980 Q1 = 100",
+            "description": "FHFA all-transactions house price index for the United States, average of the four quarters, as published (not seasonally adjusted)."
+          },
+          {
+            "name": "census_construction_cost_index",
+            "type": "number",
+            "unit": "index, 2005 = 100",
+            "description": "Census Bureau Laspeyres (constant quality) price index of new single-family houses under construction, annual, as published. Construction cost only; excludes the value of land."
+          },
+          {
+            "name": "census_new_house_price_index",
+            "type": "number",
+            "unit": "index, 2005 = 100",
+            "description": "Census Bureau price index of new single-family houses sold including lot value, annual, as published."
+          },
+          {
+            "name": "cpi_u",
+            "type": "number",
+            "unit": "index, 1982–84 = 100",
+            "description": "BLS CPI-U, all items, US city average, not seasonally adjusted, annual average."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "house-prices-vs-building-costs",
+      "title": "After inflation, US house prices have nearly doubled since 1975; building costs rose 40%",
+      "description": "House prices (FHFA) and the cost of building a new house excluding land (Census Bureau), both adjusted for consumer prices, 1975 = 100.",
+      "resources": [
+        "house-prices-and-building-costs"
+      ],
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 50,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            80,
+            200
+          ],
+          "label": "After inflation, 1975 = 100"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "y": 100
+              }
+            ],
+            "y": "y",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "house_prices_real",
+            "stroke": "#111827",
+            "sort": "year"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "construction_costs_real",
+            "stroke": "#8b929d",
+            "sort": "year"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "house_prices_real": 192.1,
+                "label": "House prices 192"
+              }
+            ],
+            "x": "year",
+            "y": "house_prices_real",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dy": -10
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "construction_costs_real": 138.9,
+                "label": "Building costs 139"
+              }
+            ],
+            "x": "year",
+            "y": "construction_costs_real",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end",
+            "dy": 16
+          }
+        ]
+      }
+    }
+  ]
+}
