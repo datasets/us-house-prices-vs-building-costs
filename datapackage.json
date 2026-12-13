@@ -1,7 +1,7 @@
 {
   "name": "us-house-prices-vs-building-costs",
   "title": "US house prices vs building costs since 1975",
-  "description": "After inflation, US house prices have nearly doubled since 1975, while the cost of building a house rose by about 40%, and that rise came mostly after 2020; the gap is the land underneath. Annual indexes, 1975–2025, of house prices (FHFA), the construction cost of new houses excluding land (Census Bureau), new-house prices including the lot (Census Bureau) and consumer prices (BLS).",
+  "description": "After inflation, US house prices have nearly doubled since 1975, while the cost of building a house rose by about 40%, all of it since 2010. Annual indexes, 1975–2025, of house prices (FHFA), the construction cost of new houses excluding land (Census Bureau), new-house prices including the lot (Census Bureau) and consumer prices (BLS).",
   "licenses": [
     {
       "name": "US-PD",
